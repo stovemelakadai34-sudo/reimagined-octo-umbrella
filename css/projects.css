@@ -1,0 +1,142 @@
+/* ============================================================
+   AI CONSORTIUM — PROJECTS & INNER PAGES CSS
+   Soft Indigo · Living Inside the Website
+   ============================================================ */
+
+/* ─── CLARK SECTION ─────────────────────────────────────────── */
+.clark-section { position:relative; overflow:hidden; }
+.clark-section::before {
+  content:''; position:absolute; width:900px; height:900px; border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,0.06) 0%,transparent 65%);
+  top:-200px; left:-300px; pointer-events:none;
+}
+.clark-hero { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,6vw,96px); align-items:center; margin-bottom:clamp(60px,8vw,110px); }
+.clark-visual { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:1; max-width:440px; margin:0 auto; }
+
+.clark-caps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:40px; }
+.clark-cap {
+  padding:18px; border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,0.90) 0%,rgba(232,237,250,0.85) 100%);
+  border:1px solid rgba(59,130,246,0.13); text-align:center;
+  transition:all 0.4s var(--ease-spring);
+}
+.clark-cap:hover {
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-hover);
+  border-color:rgba(129,140,248,0.28);
+}
+.clark-cap__icon { font-size:1.25rem; margin-bottom:7px; display:flex; align-items:center; justify-content:center; height:28px; }
+.clark-cap__label { font-size:0.76rem; font-weight:500; color:var(--ink-soft); letter-spacing:0.02em; }
+
+.benchmark-list { display:flex; flex-direction:column; gap:16px; margin-top:36px; }
+.benchmark-item__header { display:flex; justify-content:space-between; margin-bottom:7px; }
+.benchmark-item__name  { font-size:0.83rem; color:var(--ink-soft); }
+.benchmark-item__score { font-family:var(--font-mono); font-size:0.8rem; color:var(--ink); font-weight:500; }
+.benchmark-bar { height:5px; background:rgba(59,130,246,0.09); border-radius:99px; overflow:hidden; }
+.benchmark-fill {
+  height:100%; border-radius:99px;
+  background:var(--grad-primary); background-size:200% 100%;
+  transform-origin:left; transform:scaleX(0);
+  transition:transform 1.2s var(--ease-out-expo);
+}
+.benchmark-fill.animated { transform:scaleX(1); }
+
+/* ─── HYDRA SECTION ─────────────────────────────────────────── */
+.hydra-section { position:relative; overflow:hidden; }
+.hydra-section::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 55% 70% at 80% 50%,rgba(129,140,248,0.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hydra-header { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,6vw,96px); align-items:center; margin-bottom:72px; }
+
+.hydra-badge {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:5px 13px; border-radius:99px;
+  border:1px solid rgba(79,70,229,0.25); background:rgba(79,70,229,0.06);
+  font-size:0.72rem; font-weight:600; letter-spacing:0.08em;
+  color:var(--indigo); text-transform:uppercase; margin-bottom:18px;
+  transition:all 0.4s ease;
+}
+.hydra-badge:hover { background:rgba(79,70,229,0.11); border-color:rgba(79,70,229,0.38); }
+.hydra-badge::before {
+  content:''; width:6px; height:6px; border-radius:50%;
+  background:var(--indigo); animation:pulse-dot 1.8s ease-in-out infinite;
+}
+
+.hydra-visual { position:relative; aspect-ratio:1; max-width:400px; margin:0 auto; }
+.chess-board {
+  width:100%; aspect-ratio:1; display:grid; grid-template-columns:repeat(8,1fr);
+  gap:2px; border-radius:14px; overflow:hidden;
+  border:1px solid rgba(59,130,246,0.18); box-shadow:var(--shadow-md);
+  transition:all 0.4s ease;
+}
+.chess-board:hover { box-shadow:var(--shadow-hover); border-color:rgba(129,140,248,0.30); }
+.chess-cell { aspect-ratio:1; border-radius:2px; transition:background 0.3s; }
+.chess-cell--light { background:rgba(59,130,246,0.05); }
+.chess-cell--dark  { background:rgba(59,130,246,0.13); }
+.chess-cell.highlight-teal { animation:cell-pulse 3s ease-in-out infinite; }
+@keyframes cell-pulse {
+  0%  { background:rgba(59,130,246,0.38); }
+  33% { background:rgba(129,140,248,0.38); }
+  66% { background:rgba(124,58,237,0.32); }
+  100%{ background:rgba(59,130,246,0.38); }
+}
+
+.hydra-scan {
+  position:absolute; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(59,130,246,0.65) 20%,rgba(129,140,248,0.85) 50%,rgba(59,130,246,0.65) 80%,transparent 100%);
+  animation:scan-line 3.5s linear infinite;
+  z-index:10; filter:blur(0.5px);
+}
+
+/* ─── MODEL CLASS CARDS ──────────────────────────────────────── */
+.model-class-card {
+  display:grid; grid-template-columns:64px 1fr; align-items:center; gap:28px;
+  padding:clamp(24px,3vw,40px) clamp(28px,4vw,48px); border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,0.93) 0%,rgba(232,237,250,0.87) 100%);
+  border:1px solid rgba(59,130,246,0.13); box-shadow:var(--shadow-sm);
+  position:relative; overflow:hidden;
+  transition:all 0.4s var(--ease-spring); margin-bottom:16px;
+}
+.model-class-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+  background:var(--class-color, rgba(59,130,246,0.4));
+  transition:width 0.35s ease;
+}
+.model-class-card:hover {
+  transform:translateX(5px);
+  box-shadow:var(--shadow-hover);
+  border-color:rgba(129,140,248,0.24);
+}
+.model-class-card:hover::before { width:6px; }
+
+.class-roman {
+  font-family:var(--font-display); font-size:2.2rem; font-weight:300;
+  color:var(--class-color, var(--ink-muted));
+  text-align:center; line-height:1; letter-spacing:-0.02em;
+  transition:all 0.4s ease;
+}
+.class-name        { font-family:var(--font-display); font-size:1.6rem; font-weight:500; letter-spacing:-0.01em; margin-bottom:5px; color:var(--ink); }
+.class-subtitle    { font-size:0.72rem; font-family:var(--font-mono); color:var(--class-color,var(--ink-muted)); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px; opacity:0.8; }
+.class-description { font-size:0.88rem; color:var(--ink-muted); line-height:1.75; max-width:600px; }
+
+.class--disruptor { --class-color:#2563eb; }
+.class--phantom   { --class-color:#38bdf8; }
+.class--oracle    { --class-color:#818cf8; }
+.class--apex      { --class-color:#7c3aed; }
+.class--nemesis   { --class-color:#6b21a8; }
+
+/* ─── COMING SOON ────────────────────────────────────────────── */
+.coming-soon {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:4px 11px; border-radius:99px;
+  background:rgba(129,140,248,0.07); border:1px solid rgba(129,140,248,0.18);
+  font-size:0.68rem; font-weight:500; color:var(--periwinkle);
+  letter-spacing:0.06em; text-transform:uppercase; transition:all 0.35s ease;
+}
+.coming-soon:hover { background:rgba(129,140,248,0.13); border-color:rgba(129,140,248,0.35); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width:900px) { .clark-hero,.hydra-header{grid-template-columns:1fr} .clark-visual,.hydra-visual{max-width:280px} .clark-caps{grid-template-columns:repeat(2,1fr)} .model-class-card{grid-template-columns:1fr;gap:16px} .class-roman{text-align:left;font-size:1.6rem} }
+@media (max-width:600px) { .clark-caps{grid-template-columns:1fr 1fr} .model-class-card{padding:20px 22px} .class-name{font-size:1.3rem} }
