@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Contact AI Consortium — Get early access, partner with us, or join our research team." />
+  <title>Contact — AI Consortium</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <style>
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 13px 16px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(234, 248, 252, 0.85));
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      font-weight: 300;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.6;
+    }
+
+    .form-textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-select option {
+      background: #f4f9fb;
+      color: var(--ink);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-submit {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      background: var(--grad-primary);
+      color: var(--mist);
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-submit:hover {
+      background: var(--ink-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .contact-card {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(234, 248, 252, 0.85));
+      border: 1px solid var(--card-border);
+      transition: all 0.3s var(--ease-spring);
+      margin-bottom: 12px;
+    }
+
+    .contact-card:hover {
+      transform: translateX(5px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-card__icon {
+      font-size: 1.3rem;
+      margin-bottom: 7px;
+    }
+
+    .contact-card__title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .contact-card__value {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-card__value a {
+      color: var(--ink-soft);
+      transition: color 0.2s;
+    }
+
+    .contact-card__value a:hover {
+      color: var(--ink);
+    }
+
+    @media(max-width:600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav__logo" aria-label="AI Consortium home">
+      <img src="img/logo.png" alt="AI Consortium" class="nav__logo-img"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+      <span class="nav__logo-fallback" style="display:none">
+        <div class="nav__logo-mark" aria-hidden="true">Σ</div>
+        <span>AI Consortium</span>
+      </span>
+    </a>
+    <div class="nav__links" role="list">
+      <a href="index.html" class="nav__link active" role="listitem">Home</a>
+      <a href="projects.html" class="nav__link" role="listitem">Projects</a>
+      <a href="about.html" class="nav__link" role="listitem">About</a>
+      <a href="research.html" class="nav__link" role="listitem">Research</a>
+    </div>
+    <a href="contact.html" class="nav__cta">Request Early Access</a>
+    <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav__mobile" role="dialog" aria-label="Mobile navigation">
+    <a href="index.html" class="nav__link">Home</a>
+    <a href="projects.html" class="nav__link">Projects</a>
+    <a href="about.html" class="nav__link">About</a>
+    <a href="research.html" class="nav__link">Research</a>
+    <a href="contact.html" class="btn btn-primary" style="margin-top:18px">Request Early Access</a>
+  </div>
+  <div class="page-hero" style="min-height:42vh" aria-label="Contact hero">
+    <div class="page-hero__glow" aria-hidden="true"></div>
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:22px">
+        <div class="rainbow-line" style="width:32px" aria-hidden="true"></div>
+        <span class="label">Let's Talk</span>
+        <div class="rainbow-line" style="width:32px" aria-hidden="true"></div>
+      </div>
+      <h1 class="display-1">Get in <span class="rainbow-text">Touch</span></h1>
+    </div>
+  </div>
+
+  <div class="rainbow-line" aria-hidden="true"></div>
+
+  <section class="section" aria-labelledby="contact-form-title">
+    <div class="grid-2" style="align-items:start;gap:clamp(40px,7vw,100px)">
+
+      <div class="reveal">
+        <p class="label" style="margin-bottom:10px" id="contact-form-title">Send a Message</p>
+        <h2 class="display-3" style="margin-bottom:36px">
+          We'd Be Glad<br><span class="rainbow-text">to Hear You</span>
+        </h2>
+        <form class="contact-form" id="contactForm" action="#" method="POST" novalidate aria-label="Contact form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Your Name</label>
+              <input class="form-input" type="text" id="name" name="name" placeholder="Arjun Sharma" required
+                autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="arjun@company.com" required
+                autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="interest">I am interested in</label>
+            <select class="form-select" id="interest" name="interest" required>
+              <option value="" disabled selected>Select your interest</option>
+              <option value="early-access">Early Access to Clark</option>
+              <option value="hydra-waitlist">Project Hydra Waitlist</option>
+              <option value="sattam-waitlist">Sattam.ai Waitlist</option>
+              <option value="investment">Investment Partnership</option>
+              <option value="research">Research Collaboration</option>
+              <option value="enterprise">Enterprise Partnership</option>
+              <option value="join-team">Joining the Team</option>
+              <option value="media">Media / Press</option>
+              <option value="other">Something Else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="org">Organisation (Optional)</label>
+            <input class="form-input" type="text" id="org" name="org" placeholder="Your company or institution"
+              autocomplete="organization" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Your Message</label>
+            <textarea class="form-textarea" id="message" name="message"
+              placeholder="Tell us what you are working on, what you are curious about, or how you imagine we might collaborate..."
+              required></textarea>
+          </div>
+          <button type="submit" class="contact-submit" aria-label="Send message">
+            Send Message
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2 9h14M11 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="reveal">
+        <div class="contact-card">
+          <div class="contact-card__title">Location</div>
+          <div class="contact-card__value">
+            45C2+6HC, Oragadam Rd, Venkatapuram, Ambattur, Chennai, Tamil Nadu 600053
+          </div>
+          <div class="contact-card__map">
+            <iframe
+              src="https://www.google.com/maps?q=45C2%2B6HC%2C+Oragadam+Rd%2C+Venkatapuram%2C+Ambattur%2C+Chennai%2C+Tamil+Nadu+600053&output=embed"
+              width="100%" height="300" style="border:0; border-radius: 8px; margin-top: 12px;" allowfullscreen=""
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card reveal reveal-delay-2" style="padding:26px;margin-top:18px;text-align:center">
+        <p
+          style="font-family:var(--font-display);font-size:1.3rem;font-style:italic;color:var(--ink-soft);line-height:1.6;margin-bottom:14px">
+          "The best ideas have always crossed borders.<br>We build to cross all of them."
+        </p>
+        <div class="rainbow-line"></div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav__logo nav__logo--img" aria-label="AI Consortium">
+          <img src="img/logo.png" alt="AI Consortium" class="nav__logo-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <span class="nav__logo-fallback" style="display:none;align-items:center;gap:11px">
+            <div class="nav__logo-mark" aria-hidden="true">Σ</div>
+            <span>AI Consortium</span>
+          </span>
+        </a>
+        <p>Born in Bharat. Built for the world.</p>
+        <div style="margin-top:20px">
+          <div class="rainbow-line rainbow-line--thin" style="width:72px"></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Projects</h4>
+        <a href="clark.html">Project Clark</a>
+        <a href="hydra.html">Project Hydra</a>
+        <a href="sattam.html">Sattam.ai</a>
+        <a href="projects.html">All Projects</a>
+        <a href="classes.html">Model Classes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="research.html">Research</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="mailto:support@aiconsortium.cloud">support@aiconsortium.cloud</a>
+        <a href="#" aria-label="Twitter">X (Formerly Twitter)</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AI Consortium. All rights reserved.</p>
+      <div class="rainbow-line rainbow-line--thin" style="width:64px" aria-hidden="true"></div>
+      <p>aiconsortium.ai</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
